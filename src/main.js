@@ -73,11 +73,11 @@ const heure = `${date.getHours()} h ${String(date.getMinutes()).padStart(2, '0')
 const passe = Date.now() > date.getTime() + 4 * 3600e3;
 $('#concert').innerHTML = `
   <div>
-    <h2>${passe ? 'Le grand concert revient chaque année' : `Grand concert, ${jour}`}</h2>
+    <h2>${passe ? `Prochain grand concert en ${concert.prochain}` : `Grand concert, ${jour}`}</h2>
     <p class="wide">${passe
-      ? `Prochaine date à venir. Le dernier, « ${concert.titre} », a eu lieu le ${jour} : ${concert.lieu}.`
+      ? `La date exacte reste à fixer. Le dernier, « ${concert.titre} », a eu lieu le ${jour} : ${concert.lieu}.`
       : `« ${concert.titre} », ${heure}. ${concert.lieu}.`}</p>
-    <a class="btn" href="tel:+33782648556">${passe ? 'Demander la prochaine date' : 'Réserver au 07 82 64 85 56'}</a>
+    <a class="btn" href="tel:+33782648556">${passe ? 'Appeler pour en savoir plus' : 'Réserver au 07 82 64 85 56'}</a>
   </div>
   <div><h3>${passe ? 'Entrées du dernier concert' : 'Entrées'}</h3><dl>${concert.entrees.map(([q, p]) => `<div><dt><strong>${q}</strong></dt><dd>${p}</dd></div>`).join('')}</dl></div>`;
 
