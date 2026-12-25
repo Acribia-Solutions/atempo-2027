@@ -23,11 +23,9 @@ npm run preview   # vérifier dist/
 
 ## Organisation
 
-- `src/scenes/hero.js` : le logo en 3D ; la barre du A est le balancier d'un métronome.
-- `src/scenes/accordeon.js`, `piano.js`, `batterie.js` : les instruments, modélisés en code avec Three.js.
-- `src/scenes/instruments.js` : le passage d'un instrument à l'autre au défilement.
-- `src/tempo.js` : l'horloge commune. `src/audio.js` : les sons, synthétisés et joués seulement après un geste.
+- `index.html` : la page. `src/style.css` : la mise en forme.
+- `src/main.js` : menu, calcul du tarif, concert, formulaire et effets au défilement.
 
-Sans WebGL, le logo est affiché en dessin et les textes restent complets. Avec « réduire les animations », rien ne bouge seul.
+Avec « réduire les animations », rien ne bouge au défilement.
 
 Le formulaire ouvre la messagerie du visiteur avec le message rédigé : il n'y a pas de serveur d'envoi.

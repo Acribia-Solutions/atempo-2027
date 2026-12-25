@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <title>A Tempo, école de musique</title>
-<meta name="claude:search" content="Site de l'école de musique A Tempo à Lanester : accordéon, piano, batterie et orchestre. Instruments en 3D à faire sonner, métronome réglable, calcul du tarif, concert annuel et contact. Grands aplats verts, jaunes, bleus et rouges.">
+<meta name="claude:search" content="Site de l'école de musique A Tempo à Lanester : accordéon chromatique, piano, batterie et orchestre. Grandes photos de concert, calcul du tarif, concert annuel et contact. Vert du logo, noir de scène et blanc.">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="description" content="École de musique associative à Lanester : cours individuels d'accordéon, de piano et de batterie, et orchestre de tous niveaux. Dès 5 ans, sans limite d'âge.">
 <meta property="og:title" content="A Tempo, école de musique à Lanester">
@@ -37,22 +37,12 @@
 <main id="contenu">
 <section class="hero" id="accueil">
   <h1 class="sr">A Tempo, école de musique à Lanester</h1>
-  <canvas id="scene-logo" aria-hidden="true"></canvas>
-  <div class="fallback"><svg class="logo" viewBox="0 0 750 126" aria-hidden="true"><g fill="none" stroke="currentColor" stroke-width="25" stroke-linecap="round" stroke-linejoin="round"><path d="M60 112H13L61 13l53 99M163 13h81M203 13v99M343 13h-62v99h62M281 62h53M384 112V13l51 82 51-82v99M533 112V13h40a30 30 0 0 1 0 61h-40"/><circle cx="688" cy="62" r="49.5"/></g><path class="bar" d="M60 111l45-83" fill="none" stroke="#46b030" stroke-width="25" stroke-linecap="round"/></svg></div>
-  <div class="hero-foot">
-    <div>
-      <p class="lead">École de musique associative à Lanester. Accordéon, piano, batterie et orchestre, dès 5 ans et sans limite d'âge.</p>
-      <p class="actions"><a class="btn" href="#contact">S'inscrire</a><a class="btn ghost" href="#tarifs">Voir les tarifs</a></p>
-    </div>
-    <div class="metronome">
-      <label for="bpm"><span id="tempo-nom">Andante</span> <output id="tempo-val" for="bpm">92</output></label>
-      <input id="bpm" type="range" min="40" max="208" value="92">
-      <div class="metronome-foot">
-        <button id="clic" type="button" aria-pressed="false">Écouter le métronome</button>
-        <span class="hint">Touchez les lettres, elles sonnent.</span>
-      </div>
-    </div>
+  <svg class="logo" viewBox="0 0 750 126" aria-hidden="true"><g fill="none" stroke="currentColor" stroke-width="25" stroke-linecap="round" stroke-linejoin="round"><path d="M60 112H13L61 13l53 99M163 13h81M203 13v99M343 13h-62v99h62M281 62h53M384 112V13l51 82 51-82v99M533 112V13h40a30 30 0 0 1 0 61h-40"/><circle cx="688" cy="62" r="49.5"/></g><path class="bar" d="M60 111l45-83" fill="none" stroke="#46b030" stroke-width="25" stroke-linecap="round"/></svg>
+  <div class="hero-text">
+    <p class="lead">École de musique associative à Lanester. Accordéon, piano, batterie et orchestre, dès 5 ans et sans limite d'âge.</p>
+    <p class="actions"><a class="btn" href="#contact">S'inscrire</a><a class="btn ghost" href="#tarifs">Voir les tarifs</a></p>
   </div>
+  <img src="/src/photos/orchestre.jpg" width="1800" height="1312" alt="L'orchestre A Tempo sur scène : accordéons, claviers, batteries et percussions, face à la cheffe.">
 </section>
 
 <section class="statement">
@@ -60,37 +50,34 @@
 </section>
 
 <section class="instruments" id="instruments" aria-label="Les instruments">
-  <div class="stage">
-    <canvas id="scene-instruments" aria-hidden="true"></canvas>
-    <div class="cards">
-      <article>
-        <h2>Accordéon</h2>
-        <p>L'instrument des débuts : l'école est née en 1976 sous le nom d'Accordéon Club de Lanester. Florence Munoz l'enseigne aujourd'hui.</p>
-        <p>L'école est agréée aux Écoles de Musique Associées, pour participer aux concours régionaux et nationaux.</p>
-      </article>
-      <article>
-        <h2>Piano</h2>
-        <p>Un cours par semaine avec Florence Munoz, directrice musicale de l'école, de septembre à juin.</p>
-        <p>Comme pour l'accordéon, les élèves peuvent se présenter aux concours des Écoles de Musique Associées.</p>
-      </article>
-      <article>
-        <h2>Batterie</h2>
-        <p>Les cours sont donnés par Pierre-Yves Munoz, musicien professionnel, dans l'association depuis les années 1990.</p>
-        <p>L'école est agréée au Trophée Sonor, pour les concours régionaux et nationaux de batterie.</p>
-      </article>
+  <article>
+    <img src="/src/photos/eleve-accordeon.jpg" width="1000" height="1341" alt="Une jeune élève concentrée sur son accordéon." loading="lazy">
+    <div>
+      <h2>Accordéon</h2>
+      <p>L'accordéon chromatique, à boutons. L'école est née avec lui en 1976, sous le nom d'Accordéon Club de Lanester. Florence Munoz l'enseigne aujourd'hui.</p>
+      <p>L'école est agréée aux Écoles de Musique Associées, pour participer aux concours régionaux et nationaux.</p>
     </div>
-    <div class="tabs" role="group" aria-label="Choisir un instrument">
-      <button type="button">Accordéon</button><button type="button">Piano</button><button type="button">Batterie</button>
+  </article>
+  <article>
+    <img src="/src/photos/claviers.jpg" width="1000" height="1503" alt="Trois élèves aux claviers pendant un concert." loading="lazy">
+    <div>
+      <h2>Piano</h2>
+      <p>Un cours par semaine avec Florence Munoz, directrice musicale de l'école, de septembre à juin.</p>
+      <p>Comme pour l'accordéon, les élèves peuvent se présenter aux concours des Écoles de Musique Associées.</p>
     </div>
-    <p class="hint">Touchez l'instrument pour le faire sonner.</p>
-  </div>
+  </article>
+  <article>
+    <img src="/src/photos/batteries.jpg" width="1080" height="580" alt="Deux élèves à la batterie pendant un concert." loading="lazy">
+    <div>
+      <h2>Batterie</h2>
+      <p>Les cours sont donnés par Pierre-Yves Munoz, musicien professionnel, dans l'association depuis les années 1990.</p>
+      <p>L'école est agréée au Trophée Sonor, pour les concours régionaux et nationaux de batterie.</p>
+    </div>
+  </article>
 </section>
 
 <section class="orchestre" id="orchestre">
-  <figure>
-    <img src="/src/photos/orchestre.jpg" width="1800" height="1312" alt="L'orchestre A Tempo sur scène : accordéons, claviers, batteries et percussions, face à la cheffe." loading="lazy">
-    <figcaption>Photo Didier Ropers</figcaption>
-  </figure>
+  <img src="/src/photos/orchestre.jpg" width="1800" height="1312" alt="L'orchestre A Tempo vu de face, avec sa cheffe." loading="lazy">
   <div class="orchestre-text">
     <h2>Et puis on joue ensemble</h2>
     <p>L'orchestre accueille tous les niveaux. Une répétition par semaine, d'une heure à une heure et demie, de septembre à juin.</p>
@@ -111,10 +98,6 @@
     </figure>
   </div>
   <p class="wide">Tous deux ont rejoint l'association durant les années 1990. Chaque année, leurs élèves se distinguent lors de concours nationaux.</p>
-  <div class="photos">
-    <img src="/src/photos/claviers.jpg" width="1000" height="1503" alt="Trois élèves aux claviers pendant un concert." loading="lazy">
-    <img src="/src/photos/eleve-accordeon.jpg" width="1000" height="1341" alt="Une jeune élève concentrée sur son accordéon." loading="lazy">
-  </div>
 </section>
 
 <section class="histoire" aria-labelledby="histoire-titre">
@@ -175,7 +158,7 @@
 
 <footer>
   <svg class="logo" viewBox="0 0 750 126" aria-hidden="true"><g fill="none" stroke="currentColor" stroke-width="25" stroke-linecap="round" stroke-linejoin="round"><path d="M60 112H13L61 13l53 99M163 13h81M203 13v99M343 13h-62v99h62M281 62h53M384 112V13l51 82 51-82v99M533 112V13h40a30 30 0 0 1 0 61h-40"/><circle cx="688" cy="62" r="49.5"/></g><path class="bar" d="M60 111l45-83" fill="none" stroke="#46b030" stroke-width="25" stroke-linecap="round"/></svg>
-  <p>Association loi 1901, Lanester. Cours du lundi au samedi.</p>
+  <p>Association loi 1901, Lanester. Cours du lundi au samedi. Photo de l'orchestre : Didier Ropers.</p>
 </footer>
 <script type="module" src="/src/main.js"></script>
 </body>
