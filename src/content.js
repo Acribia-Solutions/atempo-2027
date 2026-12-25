@@ -1,0 +1,25 @@
+// Les informations qui changent d'une saison à l'autre sont toutes ici.
+
+export const tarifs = {
+  coursMineurLanester: 35, // € par mois, élève mineur résidant à Lanester
+  coursAutre: 53, // € par mois, élève majeur ou ne résidant pas à Lanester
+  adhesion: 33, // € par famille et par an
+  orchestreEleve: 66, // € par an, élève déjà inscrit aux cours individuels
+  orchestreSeul: 99, // € par an, orchestre sans cours individuel
+  mois: 10, // de septembre à juin
+};
+
+// Mettre la nouvelle date suffit : la page annonce le concert tant qu'il n'est pas passé,
+// puis affiche d'elle-même « prochaine date à venir ».
+export const concert = {
+  debut: '2026-05-16T20:30:00',
+  titre: 'Best of des 30 ans',
+  lieu: 'Salle Quai 9, Lanester',
+  entrees: [
+    ["Jusqu'à 6 ans", 'Gratuit'],
+    ['De 7 à 12 ans', '5 €'],
+    ['À partir de 13 ans', '9 €'],
+  ],
+};
+
+export const contact = { email: 'munozic@orange.fr' };
