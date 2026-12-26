@@ -138,6 +138,14 @@ legend { padding: 0 0 8px; font-weight: 500; }
 footer { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 16px 32px; padding: 34px var(--pad); }
 footer .logo { height: 26px; }
 
+/* Mentions légales */
+.legal { max-width: 46rem; margin: auto; padding: clamp(32px, 6vw, 72px) var(--pad) 80px; }
+.legal-home { display: inline-block; padding: 10px 0; }
+.legal h1 { margin: clamp(32px, 6vw, 64px) 0 0; font: 700 clamp(2.4rem, 6vw, 4rem)/1 var(--display); letter-spacing: -.035em; }
+.legal h2 { margin: 40px 0 0; font-size: 1.5rem; line-height: 1.2; letter-spacing: -.015em; }
+.legal p { margin-top: 12px; }
+.legal .btn { margin-top: 32px; }
+
 @media (max-width: 1080px) {
   .burger { display: flex; }
   .call { margin-left: auto; }

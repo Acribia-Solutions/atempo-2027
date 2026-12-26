@@ -8,5 +8,6 @@ export default defineConfig(({ mode }) => ({
   build: {
     outDir: mode === 'single' ? 'dist-single' : 'dist',
     chunkSizeWarningLimit: 900,
+    rolldownOptions: { input: mode === 'single' ? 'index.html' : ['index.html', 'mentions-legales.html'] },
   },
 }));
