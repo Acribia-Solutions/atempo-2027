@@ -4,8 +4,9 @@ export const tarifs = {
   coursMineurLanester: 37, // € par mois, élève mineur résidant à Lanester
   coursAutre: 53, // € par mois, élève majeur ou ne résidant pas à Lanester
   adhesion: 35, // € par famille et par an
-  orchestreEleve: 66, // € par an, élève déjà inscrit aux cours individuels
-  orchestreSeul: 99, // € par an, orchestre sans cours individuel
+  orchestreDebutant: 50, // € par an, moins de 15 ans, toujours en plus des cours
+  orchestreEleve: 70, // € par an, ado ou adulte déjà inscrit aux cours
+  orchestreSeul: 110, // € par an, adulte sans cours individuel
   mois: 10, // de septembre à juin
 };
 

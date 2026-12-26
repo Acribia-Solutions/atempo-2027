@@ -81,7 +81,7 @@
   <div class="orchestre-text">
     <h2>Et puis on joue ensemble</h2>
     <p>L'orchestre accueille tous les niveaux. Une répétition par semaine, d'une heure à une heure et demie, de septembre à juin.</p>
-    <p>On le retrouve à la Fête de la Musique et au concert annuel de l'école. On peut y entrer sans suivre de cours individuel.</p>
+    <p>On le retrouve à la Fête de la Musique et au concert annuel de l'école. Les adultes peuvent y entrer sans suivre de cours individuel.</p>
   </div>
 </section>
 
@@ -117,9 +117,10 @@
   </div>
   <form class="calc" id="calc">
     <h3>Votre budget pour l'année</h3>
-    <fieldset><legend>L'élève est</legend>
-      <label><input type="radio" name="age" value="mineur" id="c-mineur" checked><span>Mineur</span></label>
-      <label><input type="radio" name="age" value="majeur" id="c-majeur"><span>Majeur</span></label>
+    <fieldset><legend>Âge de l'élève</legend>
+      <label><input type="radio" name="age" value="enfant" id="c-enfant" checked><span>Moins de 15 ans</span></label>
+      <label><input type="radio" name="age" value="ado" id="c-ado"><span>15 à 17 ans</span></label>
+      <label><input type="radio" name="age" value="adulte" id="c-adulte"><span>Adulte</span></label>
     </fieldset>
     <fieldset><legend>Il ou elle habite</legend>
       <label><input type="radio" name="ville" value="lanester" id="c-lanester" checked><span>Lanester</span></label>
@@ -128,7 +129,7 @@
     <fieldset><legend>Pour suivre</legend>
       <label><input type="radio" name="formule" value="cours" id="c-cours" checked><span>Cours</span></label>
       <label><input type="radio" name="formule" value="deux" id="c-deux"><span>Cours et orchestre</span></label>
-      <label><input type="radio" name="formule" value="orchestre" id="c-orchestre"><span>Orchestre</span></label>
+      <label><input type="radio" name="formule" value="orchestre" id="c-orchestre"><span>Orchestre seul</span></label>
     </fieldset>
     <p class="total" aria-live="polite"><strong id="total"></strong><span id="detail"></span></p>
   </form>

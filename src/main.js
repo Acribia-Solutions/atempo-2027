@@ -19,15 +19,20 @@ addEventListener('keydown', (e) => { if (e.key === 'Escape') setMenu(false); });
 $('#grille').innerHTML = [
   ['Cours individuel', 'Élève mineur résidant à Lanester', tarifs.coursMineurLanester, 'par mois'],
   ['Cours individuel', 'Élève majeur, ou résidant ailleurs', tarifs.coursAutre, 'par mois'],
-  ['Orchestre', 'En plus des cours individuels', tarifs.orchestreEleve, 'par an'],
-  ['Orchestre', 'Sans cours individuel', tarifs.orchestreSeul, 'par an'],
+  ['Orchestre des débutants', 'Moins de 15 ans, en plus des cours', tarifs.orchestreDebutant, 'par an'],
+  ['Orchestre', 'Ados et adultes, en plus des cours', tarifs.orchestreEleve, 'par an'],
+  ['Orchestre seul', 'Adultes, sans cours individuel', tarifs.orchestreSeul, 'par an'],
   ["Adhésion à l'association", 'Une seule pour toute la famille', tarifs.adhesion, 'par an'],
 ].map(([a, b, prix, unite]) => `<div><dt><strong>${a}</strong>${b}</dt><dd>${prix} €<small>${unite}</small></dd></div>`).join('');
 
 const calc = $('#calc');
 function estimate() {
+  // L'orchestre sans cours est réservé aux adultes.
+  const seul = $('#c-orchestre');
+  seul.disabled = !$('#c-adulte').checked;
+  if (seul.disabled && seul.checked) $('#c-deux').checked = true;
   const { age, ville, formule } = Object.fromEntries(new FormData(calc));
-  const mensuel = age === 'mineur' && ville === 'lanester' ? tarifs.coursMineurLanester : tarifs.coursAutre;
+  const mensuel = age !== 'adulte' && ville === 'lanester' ? tarifs.coursMineurLanester : tarifs.coursAutre;
   const lignes = [];
   let total = tarifs.adhesion;
   if (formule !== 'orchestre') {
@@ -35,7 +40,8 @@ function estimate() {
     lignes.push(`${tarifs.mois} mois de cours à ${mensuel} €`);
   }
   if (formule !== 'cours') {
-    const prix = formule === 'deux' ? tarifs.orchestreEleve : tarifs.orchestreSeul;
+    const avecCours = age === 'enfant' ? tarifs.orchestreDebutant : tarifs.orchestreEleve;
+    const prix = formule === 'deux' ? avecCours : tarifs.orchestreSeul;
     total += prix;
     lignes.push(`orchestre ${prix} €`);
   }
