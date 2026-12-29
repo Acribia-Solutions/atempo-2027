@@ -134,6 +134,9 @@ legend { padding: 0 0 8px; font-weight: 500; }
 #message :is(input, select, textarea) { width: 100%; min-height: 52px; padding: 13px 16px; border: 2px solid #8b8b8b; border-radius: 14px; background: var(--noir); font-size: 1.0625rem; resize: vertical; }
 #message .btn { --btn: var(--corail); margin-top: 18px; }
 .note { margin-top: 6px; font-size: .9375rem; }
+#m-note:not(:empty) { font-size: 1.0625rem; font-weight: 600; }
+#message .btn:disabled { opacity: .6; cursor: default; }
+#message .piege { display: none; }
 
 footer { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 16px 32px; padding: 34px var(--pad); }
 footer .logo { height: 26px; }

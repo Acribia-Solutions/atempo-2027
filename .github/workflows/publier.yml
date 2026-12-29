@@ -30,8 +30,8 @@ jobs:
       - run: npm run build
       - name: Refuser de publier un texte incomplet
         run: |
-          if grep -rn "À COMPLÉTER" dist; then
-            echo "::error::Il reste une information à compléter dans mentions-legales.html"
+          if grep -rnE "À COMPLÉTER|CLE_A_COMPLETER" dist; then
+            echo "::error::Il reste une information à compléter (mentions-legales.html ou src/content.js)"
             exit 1
           fi
       - uses: actions/configure-pages@v6
