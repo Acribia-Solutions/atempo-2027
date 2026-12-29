@@ -58,15 +58,13 @@ const date = new Date(concert.debut);
 const jour = date.toLocaleDateString('fr-FR', { weekday: 'long', day: 'numeric', month: 'long', year: 'numeric' });
 const heure = `${date.getHours()} h ${String(date.getMinutes()).padStart(2, '0')}`;
 const passe = Date.now() > date.getTime() + 4 * 3600e3;
-$('#concert').innerHTML = `
-  <div>
-    <h2>${passe ? `Prochain grand concert en ${concert.prochain}` : `Grand concert, ${jour}`}</h2>
-    <p class="wide">${passe
-      ? `La date exacte reste à fixer. Le dernier, « ${concert.titre} », a eu lieu le ${jour} : ${concert.lieu}.`
-      : `« ${concert.titre} », ${heure}. ${concert.lieu}.`}</p>
-    <a class="btn" href="tel:+33782648556">${passe ? 'Appeler pour en savoir plus' : 'Réserver au 07 82 64 85 56'}</a>
-  </div>
-  <div><h3>${passe ? 'Entrées du dernier concert' : 'Entrées'}</h3><dl>${concert.entrees.map(([q, p]) => `<div><dt><strong>${q}</strong></dt><dd>${p}</dd></div>`).join('')}</dl></div>`;
+$('#concert').innerHTML = passe
+  ? `<h2>Prochain grand concert</h2>
+  <div><p class="wide">La date sera annoncée ici.</p>
+  <a class="btn" href="tel:+33782648556">Appeler pour en savoir plus</a></div>`
+  : `<h2>Prochain grand concert</h2>
+  <div><p class="wide">${jour[0].toUpperCase()}${jour.slice(1)}, ${heure}.<br>${concert.lieu}.</p>
+  <a class="btn" href="tel:+33782648556">Réserver au 07 82 64 85 56</a></div>`;
 
 /* Message */
 $('#message').addEventListener('submit', async (e) => {
@@ -90,7 +88,8 @@ $('#message').addEventListener('submit', async (e) => {
         from_name: 'Site A Tempo',
         name: f.nom,
         email: f.email, // « Répondre » écrit directement au visiteur
-        Téléphone: f.tel || 'Non indiqué',
+        Téléphone: f.tel,
+        Adresse: f.adresse,
         Instrument: f.instrument,
         message: f.texte,
         botcheck: Boolean(f.botcheck),
