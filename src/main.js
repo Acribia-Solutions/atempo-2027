@@ -90,7 +90,8 @@ $('#message').addEventListener('submit', async (e) => {
         from_name: 'Site A Tempo',
         name: f.nom,
         email: f.email, // « Répondre » écrit directement au visiteur
-        Téléphone: f.tel || 'Non indiqué',
+        Téléphone: f.tel,
+        Adresse: f.adresse || 'Non indiquée',
         Instrument: f.instrument,
         message: f.texte,
         botcheck: Boolean(f.botcheck),
