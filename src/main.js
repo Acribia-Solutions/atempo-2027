@@ -91,7 +91,7 @@ $('#message').addEventListener('submit', async (e) => {
         name: f.nom,
         email: f.email, // « Répondre » écrit directement au visiteur
         Téléphone: f.tel,
-        Adresse: f.adresse || 'Non indiquée',
+        Adresse: f.adresse,
         Instrument: f.instrument,
         message: f.texte,
         botcheck: Boolean(f.botcheck),
