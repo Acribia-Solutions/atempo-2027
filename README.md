@@ -16,7 +16,7 @@ npm run preview   # vérifier dist/
 
 ## Mise en ligne
 
-Le site est prévu pour GitHub Pages. Chaque fusion dans `main` le publie toute seule (`.github/workflows/publier.yml`), sauf s'il reste un « À COMPLÉTER » dans une page.
+Le site est prévu pour GitHub Pages. Chaque fusion dans `main` le publie toute seule (`.github/workflows/publier.yml`), sauf s'il reste une information à compléter.
 
 1. Dans **Settings > Pages**, choisir **Source : GitHub Actions**. Avec un compte GitHub gratuit, le dépôt doit être public.
 2. Au même endroit, mettre `www.atempomusique.com` dans **Custom domain**.
@@ -49,4 +49,4 @@ Les anciennes adresses `/single-project` et `/blog` renvoient vers la nouvelle p
 
 Avec « réduire les animations », rien ne bouge au défilement.
 
-Le formulaire ouvre la messagerie du visiteur avec le message rédigé : il n'y a pas de serveur d'envoi.
+Le formulaire envoie les messages par [Web3Forms](https://web3forms.com), gratuit jusqu'à 250 messages par mois. La clé (`cle`) dans `src/content.js` désigne l'adresse qui les reçoit : pour en changer, créer une nouvelle clé avec la nouvelle adresse.

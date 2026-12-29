@@ -156,12 +156,15 @@
   </div>
   <form id="message">
     <label for="m-nom">Nom</label><input id="m-nom" name="nom" autocomplete="name" required>
-    <label for="m-tel">Téléphone</label><input id="m-tel" name="tel" type="tel" autocomplete="tel">
+    <label for="m-email">E-mail</label><input id="m-email" name="email" type="email" autocomplete="email" required>
+    <label for="m-tel">Téléphone (facultatif)</label><input id="m-tel" name="tel" type="tel" autocomplete="tel">
     <label for="m-instrument">Instrument</label>
     <select id="m-instrument" name="instrument"><option>Accordéon</option><option>Piano</option><option>Batterie</option><option>Orchestre</option><option>Je ne sais pas encore</option></select>
     <label for="m-texte">Message</label><textarea id="m-texte" name="texte" rows="4" required></textarea>
-    <button class="btn" type="submit">Préparer l'e-mail</button>
-    <p class="note" id="m-note" role="status">Votre messagerie s'ouvre avec le message rédigé, il ne reste qu'à l'envoyer.</p>
+    <input class="piege" type="checkbox" name="botcheck" tabindex="-1" autocomplete="off" aria-hidden="true">
+    <button class="btn" type="submit">Envoyer</button>
+    <p class="note" id="m-note" role="status"></p>
+    <p class="note">Vos données servent uniquement à vous répondre. <a href="mentions-legales.html#donnees">En savoir plus</a></p>
   </form>
 </section>
 </main>

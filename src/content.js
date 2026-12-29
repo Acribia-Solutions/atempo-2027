@@ -24,4 +24,8 @@ export const concert = {
   ],
 };
 
-export const contact = { email: 'munozic@orange.fr' };
+export const contact = {
+  email: 'munozic@orange.fr',
+  // Clé Web3Forms : elle désigne l'adresse qui reçoit les messages du formulaire. Elle est publique, ce n'est pas un mot de passe.
+  cle: '50cfd39e-fc43-479c-bca2-336101541f7e',
+};

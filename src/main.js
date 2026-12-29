@@ -69,12 +69,42 @@ $('#concert').innerHTML = `
   <div><h3>${passe ? 'Entrées du dernier concert' : 'Entrées'}</h3><dl>${concert.entrees.map(([q, p]) => `<div><dt><strong>${q}</strong></dt><dd>${p}</dd></div>`).join('')}</dl></div>`;
 
 /* Message */
-$('#message').addEventListener('submit', (e) => {
+$('#message').addEventListener('submit', async (e) => {
   e.preventDefault();
-  const f = Object.fromEntries(new FormData(e.target));
-  const corps = `${f.texte}\n\n${f.nom}${f.tel ? `\n${f.tel}` : ''}`;
-  location.href = `mailto:${contact.email}?subject=${encodeURIComponent(`Demande d'information : ${f.instrument}`)}&body=${encodeURIComponent(corps)}`;
-  $('#m-note').textContent = `Rien ne s'ouvre ? Écrivez directement à ${contact.email}.`;
+  const form = e.target;
+  const bouton = form.querySelector('button');
+  const note = $('#m-note');
+  if (bouton.disabled) return;
+  const f = Object.fromEntries(new FormData(form));
+  bouton.disabled = true;
+  bouton.textContent = 'Envoi en cours';
+  note.textContent = '';
+  try {
+    const r = await fetch('https://api.web3forms.com/submit', {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json', Accept: 'application/json' },
+      signal: AbortSignal.timeout(20000),
+      body: JSON.stringify({
+        access_key: contact.cle,
+        subject: `Site A Tempo : ${f.instrument}, ${f.nom}`,
+        from_name: 'Site A Tempo',
+        name: f.nom,
+        email: f.email, // « Répondre » écrit directement au visiteur
+        Téléphone: f.tel || 'Non indiqué',
+        Instrument: f.instrument,
+        message: f.texte,
+        botcheck: Boolean(f.botcheck),
+      }),
+    });
+    const { success } = await r.json();
+    if (!success) throw new Error(`Refus du service (${r.status})`);
+    form.reset();
+    note.textContent = 'Merci, votre message est envoyé. Nous vous répondrons par e-mail ou par téléphone.';
+  } catch {
+    note.textContent = `Le message n'est pas parti. Réessayez, écrivez à ${contact.email} ou appelez le 07 82 64 85 56.`;
+  }
+  bouton.disabled = false;
+  bouton.textContent = 'Envoyer';
 });
 
 /* Défilement */
