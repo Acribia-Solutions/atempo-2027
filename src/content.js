@@ -10,18 +10,10 @@ export const tarifs = {
   mois: 10, // de septembre à juin
 };
 
-// Mettre la nouvelle date suffit : la page annonce le concert tant qu'il n'est pas passé,
-// puis affiche d'elle-même la période du prochain (`prochain`).
+// Le lendemain du concert, la page annonce d'elle-même que la prochaine date est à venir.
 export const concert = {
-  debut: '2026-05-16T20:30:00',
-  prochain: 'mai 2027', // période annoncée tant que la date n'est pas fixée
-  titre: 'Best of des 30 ans',
+  debut: '2027-05-07T20:30:00',
   lieu: 'Salle Quai 9, Lanester',
-  entrees: [
-    ["Jusqu'à 6 ans", 'Gratuit'],
-    ['De 7 à 12 ans', '5 €'],
-    ['À partir de 13 ans', '9 €'],
-  ],
 };
 
 export const contact = {
